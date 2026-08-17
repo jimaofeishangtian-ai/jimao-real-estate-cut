@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "skill": "jimao-real-estate-cut",
+  "skillVersion": "0.1.0",
+  "timelineOwner": "remotion",
+  "renderOwner": "remotion",
+  "ruleSource": "remotion-semantic-effects-pro",
+  "baselineVersion": "pro-approved-2026-08-03-all-16-v3",
+  "composition": {
+    "reviewId": "ProjectReview",
+    "finalId": "ProjectFinal",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "from": 0,
+      "durationInFrames": 96,
+      "transcript": "房子买大，就真的够了吗？",
+      "semanticRole": "hook",
+      "module": "S01",
+      "primaryVisual": "clean-presenter-with-question-title",
+      "captionFocus": "真的够了吗",
+      "assets": [],
+      "reviewRisks": ["title-face-collision", "caption-timing"]
+    },
+    {
+      "id": "s02-pain",
+      "from": 96,
+      "durationInFrames": 120,
+      "transcript": "阳台最后还是堆满纸箱、婴儿车和旧玩具。",
+      "semanticRole": "evidence",
+      "module": "S02",
+      "primaryVisual": "exact-residential-balcony-clutter-broll",
+      "captionFocus": "堆满",
+      "assets": [
+        {
+          "assetId": "balcony-clutter-01",
+          "sourceType": "generated",
+          "localPath": "public/media/residential-balcony-clutter.png",
+          "sourceUrl": "",
+          "licenseStatus": "project-generated",
+          "verified": true,
+          "semanticFit": {
+            "entity": "improvement-apartment",
+            "space": "enclosed-residential-balcony",
+            "state": "cluttered",
+            "objects": ["cardboard-boxes", "folded-stroller", "old-toys"],
+            "use": "temporary-storage",
+            "locale": "urban-china"
+          }
+        }
+      ],
+      "reviewRisks": ["semantic-broll-mismatch", "pip-caption-collision"]
+    }
+  ]
+}
