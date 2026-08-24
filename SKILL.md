@@ -1,69 +1,75 @@
 ---
 name: jimao-real-estate-cut
-description: Build or revise high-density Chinese real-estate talking-head videos with speech-led semantic scenes, exact property/floor-plan evidence, dynamic-focus captions, paper-label typography, presenter PIP, comparison layouts, and Remotion Studio review. Use when the user says 鸡毛地产飞剪、鸡毛地产、房产飞剪、地产口播、楼盘口播、房产短视频、阳台/户型/收纳/改善房讲解，or asks to reproduce this specific real-estate editing workflow without mixing it into other editing skills.
+description: Build or revise high-density Chinese real-estate talking-head videos in one editable ChatCut master timeline, using speech-led semantic cuts, evidence-checked property media, captions, B-roll, and reusable Motion Graphic recipes. Use when the user says 鸡毛地产飞剪、房产飞剪、地产口播、楼盘口播、改善房/户型/阳台讲解，or requests this reference-inspired real-estate style at roughly 80% visual similarity. Do not select it for generic non-real-estate editing or when the user explicitly chooses another master editor.
 ---
 
 # 鸡毛地产飞剪
 
-Version: `v0.1.0`
+Version: `v0.2.0`
 
-Treat this skill as the specialized real-estate recipe under `$jimao-cut`. Own the editorial decisions and asset-evidence rules; let one editing backend own the complete timeline and final render.
+Treat invocation of this skill as the user's explicit choice of the ChatCut-native real-estate profile for a fresh job. Keep one complete master timeline and one review surface.
 
-## Load the contract
+## Load only what the job needs
 
-Read all four references before editing:
+- Always read [references/style-contract.md](references/style-contract.md), [references/semantic-modules.md](references/semantic-modules.md), and [references/media-evidence.md](references/media-evidence.md).
+- Read [references/chatcut-workflow.md](references/chatcut-workflow.md) before creating, importing, transcribing, editing, or reviewing a ChatCut project.
+- Read [references/effect-recipes.md](references/effect-recipes.md) before planning or authoring visual effects.
+- Read [references/review-gates.md](references/review-gates.md) before reporting a review checkpoint.
+- Use [references/edit-plan.example.json](references/edit-plan.example.json) as the plan shape. Run `scripts/validate_edit_plan.py <plan.json>` after creating or changing it.
 
-- [references/style-contract.md](references/style-contract.md) for the visual, caption, and audio grammar.
-- [references/semantic-modules.md](references/semantic-modules.md) for speech-to-scene mapping.
-- [references/media-evidence.md](references/media-evidence.md) before searching, generating, or replacing any image.
-- [references/review-gates.md](references/review-gates.md) before presenting a review timeline or requesting final approval.
+## Ownership contract
 
-Use [references/edit-plan.example.json](references/edit-plan.example.json) as the plan shape. Run `scripts/validate_edit_plan.py <plan.json>` after creating or changing a plan.
-
-## Keep the workflow isolated
-
-Use `$jimao-cut` as the production router when available. For a fresh coded video, set `timelineOwner=remotion` and `renderOwner=remotion`, invoke `$remotion-review-workflow` and `$remotion-semantic-effects-pro`, and record:
+For a fresh job using this skill, set:
 
 ```text
-ruleSource=remotion-semantic-effects-pro
-baselineVersion=pro-approved-2026-08-03-all-16-v3
+timelineOwner=chatcut
+renderOwner=chatcut
+motionGraphicsOwner=chatcut-motion-graphics
+hyperframesPolicy=isolated-fallback-only
 ```
 
-Preserve an existing project's Composition, dependency versions, confirmed content, and recorded baseline unless the user explicitly requests migration. Do not create a second full timeline in ChatCut or HyperFrames. Use HyperFrames only for a separately approved intermediate motion clip, then return to the Remotion master timeline for review.
+Use the live ChatCut tool manifest as the runtime contract. Load `$chatcut:chatcut-plugin-basics`, `$chatcut:talking-head-guide`, `$chatcut:transcription`, `$chatcut:asset-import`, `$chatcut:create-motion-graphics`, and `$chatcut:verification` only when their phase is reached.
 
-Use Jianying Pro or ChatCut only when the user explicitly selects that editor. In that case, keep the same semantic modules and evidence rules while making the selected editor the sole timeline owner.
+Do not create a Remotion or HyperFrames full-piece timeline in parallel. Continue an existing non-ChatCut project without migration unless the user explicitly chooses to migrate. If ChatCut is unavailable, report the exact blocker and ask before switching the master owner.
 
-## Execute the edit
+Use HyperFrames only when one effect-heavy isolated scene cannot be implemented or verified in ChatCut. Obtain confirmation for that scene, render only the intermediate clip, import it as a replaceable ChatCut asset, and return to the ChatCut master timeline. Approval of the intermediate does not authorize final export.
 
-1. Inspect the source video and audio. Obtain a word-timed transcript. Remove breaths, false starts, and exact repetitions without changing meaning. Keep natural speed by default; use `1.1x-1.2x` only after checking articulation.
-2. Divide the speech at semantic claims, not punctuation alone. Assign one dominant purpose to each beat: hook, pain, reversal, property evidence, item list, spatial reveal, metric, comparison, lifestyle proof, conclusion, or CTA.
-3. Create `real-estate-edit-plan.json` before authoring scenes. Record the transcript span, time range, selected module, primary visual, caption focus, assets, source status, and review risks for every beat.
-4. Build the clean talking-head and canonical captions first. Regenerate or retime captions after every speed or dialogue edit. Correct project names, place names, numerals, units, and quotation marks before styling.
-5. Acquire evidence for each beat using `media-evidence.md`. Inspect every candidate image before placing it. Prefer user-supplied project images and floor plans. Reject merely related stock imagery when the scene claims a specific residential space, condition, product, or location.
-6. Add one primary semantic mechanism per beat. Refresh the visual grammar every `2-5s`; let data or floor-plan explanations run longer only while new evidence continues to appear.
-7. Add designed keyword text at the spoken onset. Keep base captions stable and readable. Keep presenter, evidence, keyword text, and captions on separately editable layers.
-8. Mix voice first, restrained BGM second, and sparse transition/impact effects last. Do not cut a sentence only to hit a beat.
-9. Open or reuse the editable review timeline. Check scene boundaries, caption timing, face-safe placement, evidence accuracy, masks, PIP crop, transitions, and audio at frame level using `review-gates.md`.
-10. Give the user the review entry and ask for timecode feedback. Do not render, export, download, or publish the video until the user explicitly confirms the final version.
+## Runtime capability gate
+
+Before importing private media or editing:
+
+1. Confirm ChatCut project discovery/creation, timeline read/write, import, transcription, Script editing, captions, Motion Graphic direct authoring, and composed-frame verification are callable.
+2. Record the observed capability states in `real-estate-edit-plan.json`; never infer support from installed Skill files alone.
+3. If `create_motion_graphic_from_code`, `edit_asset`, or `edit_item` is missing, stop before effect authoring and report that the ChatCut direct-authoring surface is unavailable.
+4. Resolve presenter/subject cutout per scene as `native`, `preprocessed-alpha`, or `circular-pip`. Never promise automatic cutout when the live surface does not expose it.
+5. Do not edit unrelated Codex or plugin configuration without explicit authorization.
+
+## Execute in dependency order
+
+1. Establish or create the intended ChatCut project and surface its live editor early.
+2. Import original sources through the ChatCut import workflow. Inspect locally available source frames only for understanding; keep all visible editorial work in ChatCut.
+3. Wait for transcription. Clean fixed fillers and long pauses mechanically, then make semantic A-roll decisions through Script. Lock speech structure before downstream work.
+4. Create `real-estate-edit-plan.json`. Divide speech by semantic claims and assign one dominant module plus zero or more `FX` recipes to every scene.
+5. Build and verify captions from the cleaned timeline. Correct project names, places, figures, units, and quotation marks before styling.
+6. Acquire and inspect evidence using `media-evidence.md`. Reject visually related but semantically wrong property imagery.
+7. If the style has not been confirmed in the active project, create and place one representative Motion Graphic using the supplied reference style, inspect its composed frames, and request confirmation before batch authoring. Skip this pause only when the user explicitly asks for end-to-end execution or has already approved a representative graphic.
+8. Build remaining B-roll and Motion Graphics. Prefer ChatCut-native placement for ordinary layering, position, scale, opacity, fades, and rounded PIP; use direct-authored Motion Graphics for masks, typography, charts, glow, blur treatments, and compound layouts.
+9. Set speech tracks as `anchor` and BGM as `follower`; add sparse SFX only after visual timing is stable.
+10. Verify project state and actual composed pixels at the proof frames required by `review-gates.md`. Give the user the ChatCut editor entry and timecodes for feedback.
+
+Do not export, render, download, share, or publish the final video until the user explicitly confirms the final version.
 
 ## Required handoff
 
 Provide:
 
-- the editable timeline entry and Review/Final Composition IDs when using Remotion;
-- the validated `real-estate-edit-plan.json`;
-- a timecoded scene list with visual, caption, and audio intent;
-- an active asset manifest with origin, source URL when applicable, license status, and semantic-fit notes;
-- unresolved facts, licensing risks, substitutions, and exact frames that still need review.
+- ChatCut project ID, timeline ID, clean editor URL, canvas specs, and duration;
+- validated `real-estate-edit-plan.json` and active asset ledger;
+- capability results and every fallback actually used;
+- timecoded scene list with module, effect recipes, visual evidence, captions, and audio intent;
+- representative-Motion-Graphic approval state and critical review frames;
+- unresolved facts, licensing risks, blocked tools, and exact timecodes needing user review.
 
-Do not count an exported preview as timeline approval. A requested still or test clip authorizes only that artifact.
+## Versioning
 
-## Version the skill
-
-Keep `VERSION`, this version line, the edit-plan `skillVersion`, the Git tag, and the GitHub release aligned.
-
-- Increment `PATCH` for wording, validation, or non-breaking style corrections.
-- Increment `MINOR` for new reusable modules, asset rules, or optional execution capabilities.
-- Increment `MAJOR` when the plan schema, ownership contract, or default production lane changes incompatibly.
-
-Publish releases as annotated tags named `vMAJOR.MINOR.PATCH`.
+Keep `VERSION`, this version line, the plan `skillVersion`, Git tag, and GitHub release aligned. While the skill is pre-1.0, increment `MINOR` for a changed default backend or plan schema; increment `PATCH` for non-breaking corrections. Publish annotated tags as `vMAJOR.MINOR.PATCH`.

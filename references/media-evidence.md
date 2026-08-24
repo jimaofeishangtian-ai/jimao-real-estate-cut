@@ -61,8 +61,8 @@
 为每个被时间轴引用的素材记录：
 
 ```text
-assetId, localPath, sceneId, sourceType, sourceUrl, authorOrOwner,
-licenseStatus, semanticTuple, verifiedAt, verifiedBy, notes
+assetId, sourceRef, sceneId, sourceType, sourceUrl, authorOrOwner,
+licenseStatus, semanticTuple, verifiedAt, verifiedBy, chatcutAssetId, notes
 ```
 
 把替换掉的错误素材移出活动清单；可以保留在磁盘做溯源，但不得继续被 Composition 引用。

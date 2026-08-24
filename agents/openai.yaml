@@ -1,4 +1,4 @@
 interface:
   display_name: "鸡毛地产飞剪 SKILL"
-  short_description: "房地产口播的语义分镜、素材核验与 Remotion 审片流程"
-  default_prompt: "Use $jimao-real-estate-cut to turn this real-estate talking-head video into a reviewable semantic edit with accurate B-roll and captions."
+  short_description: "ChatCut优先的房产口播语义剪辑、动效配方与时间轴审片"
+  default_prompt: "Use $jimao-real-estate-cut to build this real-estate talking-head video in one editable ChatCut timeline with accurate media, captions, and reference-inspired motion graphics."

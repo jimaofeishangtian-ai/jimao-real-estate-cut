@@ -1,17 +1,30 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "skill": "jimao-real-estate-cut",
-  "skillVersion": "0.1.0",
-  "timelineOwner": "remotion",
-  "renderOwner": "remotion",
-  "ruleSource": "remotion-semantic-effects-pro",
-  "baselineVersion": "pro-approved-2026-08-03-all-16-v3",
-  "composition": {
-    "reviewId": "ProjectReview",
-    "finalId": "ProjectFinal",
+  "skillVersion": "0.2.0",
+  "timelineOwner": "chatcut",
+  "renderOwner": "chatcut",
+  "engineStrategy": {
+    "primary": "chatcut",
+    "motionGraphics": "chatcut-motion-graphics",
+    "hyperframes": "isolated-fallback-only"
+  },
+  "capabilities": {
+    "chatcutMcp": "available",
+    "transcription": "available",
+    "scriptEditing": "available",
+    "captions": "available",
+    "motionGraphicsCode": "available",
+    "timelineVisualProof": "available",
+    "subjectCutout": "circular-pip"
+  },
+  "project": {
+    "projectId": "chatcut-project-id",
+    "timelineId": "chatcut-timeline-id",
     "fps": 30,
     "width": 1080,
-    "height": 1920
+    "height": 1920,
+    "representativeMgStatus": "pending"
   },
   "scenes": [
     {
@@ -23,8 +36,12 @@
       "module": "S01",
       "primaryVisual": "clean-presenter-with-question-title",
       "captionFocus": "真的够了吗",
+      "effectRecipeIds": ["FX03", "FX15"],
+      "effectOwner": "chatcut-motion-graphic",
+      "cutoutStrategy": "not-needed",
       "assets": [],
-      "reviewRisks": ["title-face-collision", "caption-timing"]
+      "reviewRisks": ["title-face-collision", "caption-timing"],
+      "reviewState": "planned"
     },
     {
       "id": "s02-pain",
@@ -35,12 +52,14 @@
       "module": "S02",
       "primaryVisual": "exact-residential-balcony-clutter-broll",
       "captionFocus": "堆满",
+      "effectRecipeIds": ["FX06", "FX08"],
+      "effectOwner": "chatcut-motion-graphic",
+      "cutoutStrategy": "circular-pip",
       "assets": [
         {
           "assetId": "balcony-clutter-01",
           "sourceType": "generated",
-          "localPath": "public/media/residential-balcony-clutter.png",
-          "sourceUrl": "",
+          "sourceRef": "chatcut-asset-or-source-reference",
           "licenseStatus": "project-generated",
           "verified": true,
           "semanticFit": {
@@ -53,7 +72,8 @@
           }
         }
       ],
-      "reviewRisks": ["semantic-broll-mismatch", "pip-caption-collision"]
+      "reviewRisks": ["semantic-broll-mismatch", "pip-caption-collision"],
+      "reviewState": "planned"
     }
   ]
 }
